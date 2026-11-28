@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>Буран ОК-1К1 – 3D prikaz 360°</title>
+<meta name="description" content="Interaktivni 3D model sovjetskog orbitera Буран (ОК-1К1), prvi i jedini let 15. 11. 1988. Rotirajte, zumirajte i pogledajte ga sa svih strana, pa i odozdo.">
+<meta name="theme-color" content="#c9d1db">
+
+<!-- ===== Open Graph (Facebook kartica) =====
+     VAŽNO: Facebook traži PUNE (apsolutne) adrese. Pošto objavite stranicu, zamenite
+     https://VASE-KORISNICKO-IME.github.io/buran/ svojom pravom adresom (u og:url i og:image),
+     pa ponovo otpremite fajl. Slika buran_1k1_preview.jpg (1200x630) mora biti u istom folderu. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Буран ОК-1К1 – 3D model">
+<meta property="og:title" content="Буран ОК-1К1 – 3D prikaz 360°">
+<meta property="og:description" content="Rotirajte sovjetski orbiter Буран (prvi let 15. 11. 1988) sa svih strana, pa i odozdo. Model v3.8 sa pločicama termičke zaštite.">
+<meta property="og:url" content="https://VASE-KORISNICKO-IME.github.io/buran/">
+<meta property="og:image" content="https://VASE-KORISNICKO-IME.github.io/buran/buran_1k1_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sovjetski orbiter Буран ОК-1К1, 3D model">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Буран ОК-1К1 – 3D prikaz 360°">
+<meta name="twitter:image" content="https://VASE-KORISNICKO-IME.github.io/buran/buran_1k1_preview.jpg">
+
+<style>
+  :root{--ink:#1c2430;--ink2:#4a5666;--panel:rgba(255,255,255,.80);--line:rgba(28,36,48,.14);--acc:#b3261e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+  body{background:radial-gradient(120% 100% at 50% 20%,#eef2f7 0%,#cfd7e1 55%,#aab6c4 100%)}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+  #c:active{cursor:grabbing}
+  .title{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));
+    background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:12px;padding:9px 14px;pointer-events:none;max-width:calc(100% - 28px)}
+  .title b{display:block;font-size:clamp(17px,4.6vw,24px);letter-spacing:.04em}
+  .title span{display:block;font-size:clamp(11px,3vw,13px);color:var(--ink2);margin-top:2px}
+  .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(34px,calc(env(safe-area-inset-bottom) + 28px));
+    display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:min(96vw,860px);
+    background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;padding:7px}
+  .bar button{font:inherit;font-size:clamp(12px,3.3vw,14px);color:var(--ink);background:rgba(255,255,255,.65);
+    border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer;white-space:nowrap}
+  .bar button:hover{background:#fff}
+  .bar button[aria-pressed="true"],.bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sep{width:1px;background:var(--line);margin:2px 2px}
+  .hint{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));
+    font-size:12px;color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
+  .hint.show{opacity:1}
+  @media (max-width:640px){.hint{top:74px}.bar{width:calc(100vw - 16px);max-width:none;gap:5px;padding:6px}.bar button{padding:7px 9px;font-size:12px}.sep{display:none}}
+  .credit{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));
+    font-size:11px;color:rgba(28,36,48,.62);text-align:center;pointer-events:none;white-space:nowrap}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:radial-gradient(120% 100% at 50% 20%,#eef2f7 0%,#cfd7e1 70%,#aab6c4 100%);z-index:10;transition:opacity .6s}
+  #load.done{opacity:0;pointer-events:none}
+  #load h1{margin:0;font-size:clamp(22px,6vw,34px);letter-spacing:.06em}
+  #load p{margin:0;color:var(--ink2);font-size:14px;text-align:center;padding:0 24px;max-width:520px}
+  .meter{width:min(78vw,360px);height:8px;border-radius:99px;background:rgba(28,36,48,.14);overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .15s}
+  #pct{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600}
+  #err{display:none;color:#8a1c14;background:#fff;border:1px solid #e3b4b0;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.45}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Interaktivni 3D model orbitera Буран"></canvas>
+
+<div class="title"><b>БУРАН • ОК-1К1</b><span>Prvi let, 15. 11. 1988. • 3D model v3.8</span></div>
+<div class="hint" id="hint">Prevucite za rotaciju • dva prsta: zum i pomeranje</div>
+
+<div class="bar" role="toolbar" aria-label="Kontrole prikaza">
+  <button id="bAuto" aria-pressed="true">⟳ Automatsko okretanje</button>
+  <button id="bReset">Resetuj pogled</button>
+  <span class="sep"></span>
+  <button data-view="all">Ceo orbiter</button>
+  <button data-view="nose">Nos i kabina</button>
+  <button data-view="wing">Krilo i oznake</button>
+  <button data-view="belly">Trbuh i termalna zaštita</button>
+  <button data-view="aft">Zadnji deo i mlaznice</button>
+</div>
+
+<div class="credit">Made by Claude, prompted by Zoran Mudrinić</div>
+
+<div id="load">
+  <h1>БУРАН</h1>
+  <div id="pct">0%</div>
+  <div class="meter"><i id="bar"></i></div>
+  <p id="msg">Učitavanje 3D modela (oko 10 MB)…</p>
+  <div id="err"></div>
+</div>
+
+<!-- Polyfill za importmap na starijim mobilnim pregledačima (npr. stariji iOS) -->
+<script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.8.3/dist/es-module-shims.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ===== MODEL =====
+   Podrazumevano: puni kvalitet (HQ, ~10 MB).
+   Za sporije veze / mobilne podatke prebacite na laku varijantu (FB, ~2,8 MB):
+   zamenite liniju ispod sa  const MODEL_URL = './Buran_v38_fb.glb';  i  EXPECTED_BYTES = 2.8e6;  */
+const MODEL_URL = './Buran_v38_hq.glb';
+const EXPECTED_BYTES = 10.3e6;   // koristi se za procenat ako server ne šalje veličinu fajla
+
+const $ = id => document.getElementById(id);
+const canvas = $('c');
+
+/* ---- renderer ---- */
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.setClearColor(0x000000, 0);          // pozadina je CSS gradijent
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.62;
+
+/* ---- studijsko osvetljenje (uključuje svetlo odozdo da trbuh ne bude potamneo) ---- */
+const key  = new THREE.DirectionalLight(0xffffff, 2.0);  key.position.set(-18, 30, 22);  scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.75); fill.position.set(25, 8, -20);  scene.add(fill);
+const rim  = new THREE.DirectionalLight(0xffffff, 0.8);  rim.position.set(0, 10, -35);   scene.add(rim);
+const under= new THREE.DirectionalLight(0xffffff, 1.15); under.position.set(6, -32, 10); scene.add(under);
+const under2=new THREE.DirectionalLight(0xe8eefc, 0.55); under2.position.set(-14, -20, -22); scene.add(under2);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8892a0, 0.35));
+
+/* ---- kamera i kontrole ---- */
+const camera = new THREE.PerspectiveCamera(38, 1, 0.3, 600);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9; controls.panSpeed = 0.8;
+controls.screenSpacePanning = true;
+controls.minPolarAngle = 0;
+controls.maxPolarAngle = Math.PI;                 // pun pogled ispod trupa
+controls.minDistance = 4;  controls.maxDistance = 110;   // zum ograničen da model ne pobegne iz kadra
+controls.touches = {ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN};
+controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+
+/* ---- pregledi ---- (koordinate u metrima; model je centriran u (0,0,0), nos gleda ka +Z) */
+const VIEWS = {
+  all:  {p:[34,14,40],   t:[0,-2.5,0]},
+  nose: {p:[-10,3.5,31], t:[0,-2.6,16]},
+  wing: {p:[-31,10,4],   t:[-3,-3,-3]},
+  belly:{p:[3,-66,12],   t:[0,-3,1]},
+  aft:  {p:[-17,7.5,-35],t:[0,-1,-17]}
+};
+function viewPos(v){   // u uspravnom (portrait) prikazu kamera je dalje da ceo model stane u kadar
+  const k = camera.aspect < 0.8 ? 1.3 : 1, t = new THREE.Vector3(...v.t), p = new THREE.Vector3(...v.p);
+  return t.add(p.sub(new THREE.Vector3(...v.t)).multiplyScalar(k));
+}
+function applyView(v){camera.position.copy(viewPos(v)); controls.target.set(...v.t); camera.lookAt(controls.target); controls.update();}
+let tween = null;
+function flyTo(name){
+  const v = VIEWS[name]; if(!v) return;
+  tween = {t0:performance.now(), dur:1300,
+    p0:camera.position.clone(), t0v:controls.target.clone(),
+    p1:viewPos(v), t1:new THREE.Vector3(...v.t)};
+  setAuto(false);
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on', b.dataset.view===name));
+}
+const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+
+/* pan ograničen na okvir oko modela */
+const BOX = new THREE.Box3(new THREE.Vector3(-26,-16,-26), new THREE.Vector3(26,16,26));
+controls.addEventListener('change', ()=>{
+  const c = controls.target.clone(); BOX.clampPoint(c, c);
+  const d = c.sub(controls.target); if(d.lengthSq()>0){controls.target.add(d); camera.position.add(d);}
+});
+
+/* ---- auto rotacija ---- */
+const bAuto = $('bAuto');
+function setAuto(on){controls.autoRotate = on; bAuto.setAttribute('aria-pressed', on?'true':'false');}
+bAuto.onclick = ()=>{tween=null; setAuto(!controls.autoRotate);};
+controls.addEventListener('start', ()=>{ tween=null; setAuto(false); hideHint(); });  // pauza čim korisnik dodirne ekran
+$('bReset').onclick = ()=>{ flyTo('all'); document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('on')); setTimeout(()=>setAuto(true),1400); };
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>flyTo(b.dataset.view));
+
+/* ---- hint ---- */
+const hint = $('hint'); let hintTimer;
+function showHint(){hint.classList.add('show'); hintTimer=setTimeout(hideHint,5500);}
+function hideHint(){hint.classList.remove('show'); clearTimeout(hintTimer);}
+
+/* ---- veličina ---- */
+function resize(){
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w,h,false); camera.aspect = w/h;
+  camera.fov = w/h < 0.8 ? 50 : 38;             // šire vidno polje u uspravnom (portrait) prikazu
+  // pomeri sliku nagore da donja traka ne zaklanja model
+  const bh = document.querySelector('.bar').offsetHeight + 30;
+  camera.setViewOffset(w,h,0,Math.round(bh*0.45),w,h);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+applyView(VIEWS.all);
+controls.maxDistance = 110;
+
+/* ---- učitavanje sa procentima ---- */
+const pctEl = $('pct'), barEl = $('bar'), msg = $('msg'), errEl = $('err');
+function setPct(p){p=Math.max(0,Math.min(100,Math.round(p))); pctEl.textContent=p+'%'; barEl.style.width=p+'%';}
+window.__buranReady = false;
+const loader = new GLTFLoader();
+loader.load(MODEL_URL,
+  gltf=>{
+    setPct(100); msg.textContent='Priprema prikaza…';
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    gltf.scene.traverse(o=>{
+      if(o.isMesh){
+        const m=o.material; m.side=THREE.FrontSide;
+        ['map','emissiveMap','metalnessMap','roughnessMap'].forEach(k=>{ if(m[k]) m[k].anisotropy=maxAniso; });
+      }
+    });
+    scene.add(gltf.scene);
+    renderer.compile(scene,camera);
+    requestAnimationFrame(()=>{ $('load').classList.add('done'); window.__buranReady=true; setTimeout(showHint,700); });
+  },
+  ev=>{
+    const total = ev.lengthComputable && ev.total ? ev.total : EXPECTED_BYTES;
+    setPct(Math.min(99, ev.loaded/total*100));
+  },
+  err=>{
+    console.error(err);
+    msg.textContent='';
+    errEl.style.display='block';
+    errEl.innerHTML = location.protocol==='file:'
+      ? 'Model se ne može učitati direktno iz fajla (ograničenje pregledača). Otvorite stranicu preko veb-linka (GitHub Pages / Netlify) ili lokalnog servera.'
+      : 'Greška pri učitavanju modela ('+MODEL_URL+'). Proverite da je GLB fajl u istom folderu kao ova stranica, pa osvežite.';
+  });
+
+/* ---- petlja ---- */
+function loop(now){
+  requestAnimationFrame(loop);
+  if(tween){
+    const k = Math.min(1,(now-tween.t0)/tween.dur), e = ease(k);
+    camera.position.lerpVectors(tween.p0, tween.p1, e);
+    controls.target.lerpVectors(tween.t0v, tween.t1, e);
+    if(k>=1) tween=null;
+  }
+  controls.update();
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(loop);
+</script>
+<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;margin:0;background:#fff">Za 3D prikaz je potreban JavaScript.</p></noscript>
+</body>
+</html>
