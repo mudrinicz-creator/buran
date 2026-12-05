@@ -3,70 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<title>Буран ОК-1К1 i Space Shuttle – uporedni 3D prikaz 360°</title>
-<meta name="description" content="Uporedni inženjerski prikaz dva orbitera u istoj razmeri: sovjetski Буран (ОК-1К1) i američki Space Shuttle. Rotirajte, zumirajte i posmatrajte oba vozila zajedno ili svako zasebno.">
+<title>Buran OK-1K1 i Space Shuttle – uporedni 3D prikaz 360°</title>
+<meta name="description" content="Uporedni inženjerski prikaz dva orbitera u istoj razmeri: sovjetski Buran (OK-1K1) i američki Space Shuttle, sa lansirnim konfiguracijama (Energija i ET + SRB). Rotirajte, zumirajte i posmatrajte oba sistema zajedno ili svaki zasebno.">
 <meta name="theme-color" content="#c9d1db">
 <!-- Open Graph: adrese su apsolutne; slika buran_shuttle_preview.jpg (1200x630) mora biti u istom folderu. -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Буран i Space Shuttle – 3D prikaz">
-<meta property="og:title" content="Буран ОК-1К1 i Space Shuttle – uporedni 3D prikaz 360°">
-<meta property="og:description" content="Dva orbitera, ista razmera, isto osvetljenje. Posmatrajte ih zajedno ili svaki posebno, sa svih strana.">
+<meta property="og:site_name" content="Buran i Space Shuttle – 3D prikaz">
+<meta property="og:title" content="Buran OK-1K1 i Space Shuttle – uporedni 3D prikaz 360°">
+<meta property="og:description" content="Dva orbitera i njihove lansirne konfiguracije, ista razmera, isto osvetljenje. Posmatrajte ih zajedno ili svaki posebno, sa svih strana.">
 <meta property="og:url" content="https://mudrinicz-creator.github.io/buran/buran_shuttle_360.html">
 <meta property="og:image" content="https://mudrinicz-creator.github.io/buran/buran_shuttle_preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sovjetski orbiter Буран i američki Space Shuttle, uporedni 3D prikaz">
+<meta property="og:image:alt" content="Sovjetski orbiter Buran i američki Space Shuttle, uporedni 3D prikaz">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Буран ОК-1К1 i Space Shuttle – uporedni 3D prikaz 360°">
+<meta name="twitter:title" content="Buran OK-1K1 i Space Shuttle – uporedni 3D prikaz 360°">
 <meta name="twitter:image" content="https://mudrinicz-creator.github.io/buran/buran_shuttle_preview.jpg">
 
 <style>
-  :root{--ink:#1c2430;--ink2:#4a5666;--panel:rgba(255,255,255,.82);--line:rgba(28,36,48,.14);--acc:#2b5d8a}
+  :root{--ink:#1c2430;--ink2:#4a5666;--panel:rgba(255,255,255,.84);--line:rgba(28,36,48,.14);--acc:#2b5d8a}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
   body{background:radial-gradient(120% 100% at 50% 20%,#eef2f7 0%,#cfd7e1 55%,#aab6c4 100%)}
-  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+  #c{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
   #c:active{cursor:grabbing}
   .glass{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
   .title{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));
-    border-radius:12px;padding:9px 14px;pointer-events:none;max-width:calc(100% - 28px)}
+    border-radius:12px;padding:9px 14px;pointer-events:none;max-width:calc(100% - 150px)}
   .title b{display:block;font-size:clamp(15px,4vw,22px);letter-spacing:.03em}
   .title span{display:block;font-size:clamp(11px,3vw,13px);color:var(--ink2);margin-top:2px}
-  .tag{position:fixed;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;
+  .lang{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));border-radius:10px;display:flex;overflow:hidden}
+  .lang button{border:0;border-radius:0;border-right:1px solid var(--line);padding:7px 11px;font-weight:600;letter-spacing:.04em;background:transparent}
+  .lang button:last-child{border-right:0}
+  .tag{position:fixed;left:0;top:0;transform:translate(-50%,-100%);z-index:2;pointer-events:none;white-space:nowrap;
     font-size:clamp(11px,2.8vw,13px);font-weight:600;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
     transition:opacity .25s;will-change:transform}
   .tag small{font-weight:400;color:var(--ink2);margin-left:6px;letter-spacing:0}
   .panel{position:fixed;left:50%;transform:translateX(-50%);bottom:max(30px,calc(env(safe-area-inset-bottom) + 26px));
-    width:min(96vw,920px);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:6px}
+    width:min(96vw,1040px);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:6px;z-index:3}
   .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
   .lab{font-size:11px;color:var(--ink2);padding:0 2px}
   button{font:inherit;font-size:clamp(12px,3.2vw,14px);color:var(--ink);background:rgba(255,255,255,.65);
     border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer;white-space:nowrap}
   button:hover{background:#fff}
   button.on,button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .seg{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  button:disabled{opacity:.45;cursor:default}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
   .seg button:last-child{border-right:0}
   .sl{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
-  input[type=range]{accent-color:var(--ink);width:clamp(90px,22vw,200px)}
+  input[type=range]{accent-color:var(--ink);width:clamp(90px,20vw,180px)}
   .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 2px}
-  .info{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:min(360px,calc(100vw - 28px));
-    border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;display:none;max-height:calc(100vh - 220px);overflow:auto}
-  .info.show{display:block}
-  .info h3{margin:0 0 6px;font-size:13px}
+  .side{position:fixed;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;display:none;overflow:auto}
+  .side.show{display:block}
+  .side h3{margin:0 0 6px;font-size:13px}
+  .side p{margin:6px 0 0;color:var(--ink2)}
+  .info{right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 46px);width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 330px)}
   .info table{width:100%;border-collapse:collapse;margin:4px 0 8px}
   .info th,.info td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
   .info th:first-child,.info td:first-child{text-align:left;color:var(--ink2)}
-  .info p{margin:6px 0 0;color:var(--ink2)}
-  @media (max-width:640px){.panel{width:calc(100vw - 16px);padding:6px;gap:5px}.sep{display:none}.info{top:auto;bottom:230px}
-    button{padding:6px 8px;font-size:12px}}
+  .info ul{margin:6px 0 0;padding-left:16px;color:var(--ink2)}
+  .comp{left:max(14px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 70px);width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 340px)}
+  .comp label{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
+  .comp label:last-of-type{border-bottom:0}
+  .comp input{margin-top:2px;accent-color:var(--ink)}
+  .comp small{display:block;color:var(--ink2)}
+  .comp h4{margin:10px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+  .comp h4:first-of-type{margin-top:2px}
+  .comp .qrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+  .comp .qrow button{padding:5px 9px;font-size:12px}
+  .info .disc{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.55)}
+  .comp .busy{color:var(--acc)}
+  @media (max-width:640px){.panel{width:calc(100vw - 16px);padding:6px;gap:5px}.sep{display:none}
+    .info{top:auto;bottom:250px;max-height:calc(100vh - 380px)}.comp{top:auto;bottom:250px;max-height:calc(100vh - 380px)}
+    button{padding:6px 8px;font-size:12px}.title{max-width:calc(100% - 130px)}}
   .hint{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));
     font-size:12px;color:var(--ink2);border-radius:999px;padding:6px 12px;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
   .hint.show{opacity:1}
-  @media (max-width:640px){.hint{top:104px}.credit{display:none}.lab{display:none}}
+  @media (max-width:900px){.hint{top:auto;bottom:max(215px,calc(env(safe-area-inset-bottom) + 215px))}}
   .credit{position:fixed;left:50%;transform:translateX(-50%);bottom:max(7px,env(safe-area-inset-bottom));width:96vw;
     font-size:10.5px;color:rgba(28,36,48,.66);text-align:center;pointer-events:none;line-height:1.25}
+  @media (max-width:640px){.credit{display:none}.lab{display:none}}
   #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     background:radial-gradient(120% 100% at 50% 20%,#eef2f7 0%,#cfd7e1 70%,#aab6c4 100%);z-index:10;transition:opacity .6s}
   #load.done{opacity:0;pointer-events:none}
@@ -79,65 +97,101 @@
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Interaktivni uporedni 3D prikaz orbitera Буран i Space Shuttle"></canvas>
+<canvas id="c" tabindex="0"></canvas>
 
-<div class="title glass"><b>БУРАН ОК-1К1 &nbsp;•&nbsp; SPACE SHUTTLE</b><span>Uporedni prikaz u istoj razmeri • poravnato po donjoj ivici trupa</span></div>
-<div class="tag glass" id="tagB">БУРАН ОК-1К1<small>SSSR</small></div>
-<div class="tag glass" id="tagS">SPACE SHUTTLE<small>SAD</small></div>
-<div class="hint glass" id="hint">Prevucite za rotaciju • dva prsta ili točkić: zum i pomeranje</div>
+<div class="title glass"><b data-i18n="titleMain"></b><span data-i18n="subtitle"></span></div>
+<div class="lang glass" id="lang" role="group" aria-label="Language / Jezik / Sprache">
+  <button data-lang="sr" aria-label="Srpski">SR</button><button data-lang="en" aria-label="English">EN</button><button data-lang="de" aria-label="Deutsch">DE</button>
+</div>
+<div class="tag glass" id="tagB"></div>
+<div class="tag glass" id="tagS"></div>
+<div class="hint glass" id="hint" data-i18n="hint"></div>
 
-<div class="info glass" id="info" role="dialog" aria-label="Mere i napomene">
-  <h3>Mere izmerene na 3D modelima</h3>
-  <table>
-    <tr><th></th><th>Буран</th><th>Shuttle</th></tr>
-    <tr><td>Dužina</td><td id="mLB">–</td><td id="mLS">–</td></tr>
-    <tr><td>Raspon krila</td><td id="mWB">–</td><td id="mWS">–</td></tr>
-    <tr><td>Visina (bez stajnog trapa)</td><td id="mHB">–</td><td id="mHS">–</td></tr>
-  </table>
-  <p>Vrednosti su očitane iz geometrije modela (stajni trap uvučen), pa su orijentacione i mogu odstupati od zvaničnih podataka.</p>
-  <p>Nivoi detalja се razlikuju: Буран v3.8 je rekonstrukcija zasnovana na javno dostupnim izvorima, a Shuttle je NASA-in 3D model. Vrata tovarnog prostora Shuttle-a nedostajala su u izvornom modelu i dodata su procedurno, prema obrisu trupa.</p>
-  <p>Oba modela su osvetljena istim svetlima i prikazana istom kamerom.</p>
-  <p><b>Izvori i zasluge:</b> Буран ОК-1К1, model v3.8: Made by Claude, prompted by Zoran Mudrinić. Space Shuttle: NASA 3D Resources (Space Shuttle D).</p>
+<div class="side comp glass" id="comp" role="group">
+  <h3 data-i18n="compTitle"></h3>
+  <div class="qrow"><button id="qOrb" data-i18n="qOrb"></button><button id="qFull" data-i18n="qFull"></button></div>
+  <h4 data-i18n="secB"></h4>
+  <label><input type="checkbox" id="cStackB"><span><span data-i18n="cStackB"></span><small data-i18n="cStackBS" id="stackSmallB"></small></span></label>
+  <h4 data-i18n="secS"></h4>
+  <label><input type="checkbox" id="cStackS"><span><span data-i18n="cStackS"></span><small data-i18n="cStackSS" id="stackSmallS"></small></span></label>
+  <label><input type="checkbox" id="cDoors"><span><span data-i18n="cDoors"></span></span></label>
+  <label><input type="checkbox" id="cArm" checked><span><span data-i18n="cArm"></span><small data-i18n="cArmS"></small></span></label>
+  <label><input type="checkbox" id="cOds" checked><span><span data-i18n="cOds"></span><small data-i18n="cOdsS"></small></span></label>
+  <label><input type="checkbox" id="cPay" checked><span><span data-i18n="cPay"></span><small data-i18n="cPayS"></small></span></label>
+  <label><input type="checkbox" id="cEva" checked><span><span data-i18n="cEva"></span><small data-i18n="cEvaS"></small></span></label>
+  <p data-i18n="compNote"></p>
 </div>
 
-<div class="panel glass" role="toolbar" aria-label="Kontrole prikaza">
+<div class="side info glass" id="info" role="dialog">
+  <h3 data-i18n="infoTitle"></h3>
+  <table>
+    <tr><th></th><th id="thB"></th><th id="thS"></th></tr>
+    <tr><td data-i18n="rLen"></td><td id="mLB">–</td><td id="mLS">–</td></tr>
+    <tr><td data-i18n="rSpan"></td><td id="mWB">–</td><td id="mWS">–</td></tr>
+    <tr><td data-i18n="rH"></td><td id="mHB">–</td><td id="mHS">–</td></tr>
+    <tr><td data-i18n="rStack"></td><td id="mKB">–</td><td id="mKS">–</td></tr>
+  </table>
+  <p data-i18n="n1"></p>
+  <p data-i18n="n2"></p>
+  <p data-i18n="n3"></p>
+  <p data-i18n="n4"></p>
+  <h3 style="margin-top:10px" data-i18n="srcTitle"></h3>
+  <ul>
+    <li data-i18n="src1"></li>
+    <li data-i18n="src2"></li>
+    <li data-i18n="src3"></li>
+    <li data-i18n="src4"></li>
+  </ul>
+  <div class="disc"><b data-i18n="discTitle"></b><br><span data-i18n="disc"></span></div>
+</div>
+
+<div class="panel glass" role="toolbar">
   <div class="row">
-    <span class="lab">Fokus</span>
+    <span class="lab" data-i18n="focus"></span>
     <div class="seg" id="segFocus">
-      <button data-focus="both" class="on">Oba orbitera</button>
-      <button data-focus="buran">Буран</button>
+      <button data-focus="both" class="on" data-i18n="fBoth"></button>
+      <button data-focus="buran" data-i18n="fBuran"></button>
       <button data-focus="shuttle">Shuttle</button>
     </div>
     <span class="sep"></span>
-    <span class="lab">Pogled</span>
-    <div class="seg" id="segView">
-      <button data-view="all" class="on">Ceo</button>
-      <button data-view="nose">Nos</button>
-      <button data-view="top">Odozgo</button>
-      <button data-view="belly">Odozdo</button>
-      <button data-view="aft">Zadnji deo</button>
-      <button data-view="side">Bok</button>
+    <span class="lab" data-i18n="frame"></span>
+    <div class="seg" id="segFrame">
+      <button data-frame="orb" class="on" data-i18n="frOrb"></button>
+      <button data-frame="full" data-i18n="frFull"></button>
     </div>
   </div>
   <div class="row">
-    <button id="bAuto" aria-pressed="true">⟳ Okretanje</button>
-    <label class="sl">Brzina <input type="range" id="speed" min="0.2" max="4" step="0.1" value="1"></label>
-    <label class="sl">Ugao <input type="range" id="azim" min="0" max="360" step="1" value="0" aria-label="Ugao rotacije u stepenima"><span id="azv" style="min-width:34px;text-align:right">0°</span></label>
+    <span class="lab" data-i18n="view"></span>
+    <div class="seg" id="segView">
+      <button data-view="all" class="on" data-i18n="vAll"></button>
+      <button data-view="nose" data-i18n="vNose"></button>
+      <button data-view="top" data-i18n="vTop"></button>
+      <button data-view="belly" data-i18n="vBelly"></button>
+      <button data-view="aft" data-i18n="vAft"></button>
+      <button data-view="side" data-i18n="vSide"></button>
+      <button data-view="bay" data-i18n="vBay"></button>
+      <button data-view="arm" data-i18n="vArm"></button>
+    </div>
+  </div>
+  <div class="row">
+    <button id="bAuto" aria-pressed="true" data-i18n="auto"></button>
+    <label class="sl"><span data-i18n="speed"></span> <input type="range" id="speed" min="0.2" max="4" step="0.1" value="1"></label>
+    <label class="sl"><span data-i18n="angle"></span> <input type="range" id="azim" min="0" max="360" step="1" value="0"><span id="azv" style="min-width:34px;text-align:right">0°</span></label>
     <span class="sep"></span>
-    <button id="bDoors" aria-pressed="false">Vrata tovarnog prostora (Shuttle)</button>
-    <button id="bTags" aria-pressed="true">Oznake</button>
-    <button id="bInfo" aria-pressed="false">Mere i izvori</button>
-    <button id="bReset">Resetuj</button>
+    <button id="bComp" aria-pressed="false" data-i18n="comps"></button>
+    <button id="bTags" aria-pressed="true" data-i18n="tags"></button>
+    <button id="bInfo" aria-pressed="false" data-i18n="info"></button>
+    <button id="bReset" data-i18n="reset"></button>
   </div>
 </div>
 
-<div class="credit">Буран ОК-1К1: model v3.8, Made by Claude, prompted by Zoran Mudrinić • Space Shuttle: NASA 3D Resources (Space Shuttle D); vrata tovarnog prostora dodata procedurno</div>
+<div class="credit" data-i18n="credit"></div>
 
 <div id="load">
-  <h1>БУРАН • SPACE SHUTTLE</h1>
+  <h1 data-i18n="loadTitle"></h1>
   <div id="pct">0%</div>
   <div class="meter"><i id="bar"></i></div>
-  <p id="msg">Učitavanje dva 3D modela…</p>
+  <p id="msg" data-i18n="loading"></p>
   <div id="err"></div>
 </div>
 
@@ -148,7 +202,6 @@
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 }}
 </script>
-
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -156,34 +209,194 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-/* ===== MODELI =====
-   Podrazumevano: Buran HQ (~10 MB). Za sporije veze dodajte  ?q=fb  na adresu stranice (laka varijanta, ~2,8 MB). */
-const LITE = new URLSearchParams(location.search).get('q') === 'fb';
+/* =====================================================================
+   TEKSTOVI (SR / EN / DE) – sve što korisnik vidi nalazi se ovde.
+   Novi jezik: dodati ključ u I18N i dugme u #lang. U HTML-u: data-i18n (tekst),
+   a u kodu t('ključ').
+   ===================================================================== */
+const I18N = {
+ sr:{
+  htmlLang:'sr-Latn', pageTitle:'Buran OK-1K1 i Space Shuttle – uporedni 3D prikaz 360°',
+  pageDesc:'Uporedni inženjerski prikaz dva orbitera u istoj razmeri: sovjetski Buran (OK-1K1) i američki Space Shuttle, sa lansirnim konfiguracijama (Energija i ET + SRB).',
+  titleMain:'BURAN OK-1K1 • SPACE SHUTTLE', loadTitle:'BURAN • SPACE SHUTTLE',
+  subtitle:'Uporedni prikaz u istoj razmeri • orbiteri poravnati po donjoj ivici trupa',
+  tagB:'BURAN OK-1K1', tagBs:'SSSR', tagS:'SPACE SHUTTLE', tagSs:'SAD',
+  hint:'Prevucite za rotaciju • dva prsta ili točkić: zum i pomeranje',
+  loading:'Učitavanje dva 3D modela…', preparing:'Priprema prikaza…',
+  focus:'Fokus', fBoth:'Oba sistema', fBuran:'Buran', frame:'Kadar', frOrb:'Orbiteri', frFull:'Lansirni sklopovi',
+  view:'Pogled', vAll:'Ceo', vNose:'Nos', vTop:'Odozgo', vBelly:'Odozdo', vAft:'Zadnji deo', vSide:'Bok', vBay:'Tovarni prostor', vArm:'Canadarm',
+  auto:'⟳ Okretanje', speed:'Brzina', angle:'Ugao', comps:'Komponente', tags:'Oznake', info:'Mere i izvori', reset:'Resetuj',
+  compTitle:'Komponente i konfiguracije', secB:'Buran', secS:'Space Shuttle',
+  cStackB:'Lansirna konfiguracija: Energija + Buran', cStackBS:'Raketa nosač Energija (centralni blok i 4 bočna ubrzivača); Buran postavljen kao u STL modelu', 
+  cStackS:'Lansirna konfiguracija: ET + 2 SRB', cStackSS:'Spoljni rezervoar (ET) i 2 raketna pojačivača na čvrsto gorivo (SRB)',
+  cStackBusy:'Učitavanje komponenti…',
+  cDoors:'Otvori vrata tovarnog prostora',
+  cArm:'Canadarm (RMS)', cArmS:'Manipulator, složen duž leve ivice tovarnog prostora',
+  cOds:'Orbiter Docking System (ODS)', cOdsS:'Priključni sklop na prednjem kraju tovarnog prostora',
+  cPay:'Elementi tovarnog prostora', cPayS:'NASA deo „Payload“ (sitni sklopovi, ne teret)',
+  cEva:'Astronaut u EVA odelu', cEvaS:'Referenca za razmeru (oko 1,85 m)',
+  qOrb:'Samo orbiteri', qFull:'Oba lansirna sklopa',
+  compNote:'Unutrašnje komponente (vrata, Canadarm, ODS, EVA) odnose se samo na Space Shuttle: za Buran u ovoj sceni ne postoji model tovarnog prostora. Lansirne konfiguracije mogu se uključivati nezavisno. Prikaz služi poređenju oblika i raspoloživih modela, a ne ocenjivanju sistema.',
+  infoTitle:'Mere očitane na 3D modelima', thB:'Buran', thS:'Shuttle',
+  rLen:'Dužina orbitera', rSpan:'Raspon krila', rH:'Visina (stajni trap uvučen)', rStack:'Dužina lansirnog sklopa (bez orbitera)',
+  n1:'Vrednosti su očitane iz geometrije modela, pa su orijentacione i mogu odstupati od zvaničnih podataka. Dužina lansirnog sklopa vidi se tek kada je odgovarajuća konfiguracija uključena.',
+  n2:'Nivoi detalja se razlikuju: Buran v3.8 je rekonstrukcija zasnovana na javno dostupnim izvorima, a Space Shuttle, njegove komponente, ET i SRB su NASA-ini 3D modeli. Model Energije je STL model nepoznatog autora, pa je njegova tačnost nepotvrđena.',
+  n3:'Oba sistema su osvetljena istim svetlima i prikazana istom kamerom. Boje Energije prate priložene fotografije. Na centralni blok dodati su crveni natpis „ЭНЕРГИЯ“ (boja usklađena sa oznakom „СССР“ na krilu Burana) i dva dijagonalna crna kvadrata za fotogrametrijsko poravnanje, prema priloženim fotografijama i ilustracijama lansirne konfiguracije Energija–Buran (let 15. 11. 1988). Tačan položaj i veličina oznaka procenjeni su sa slika i nisu potvrđeni dokumentacijom.',
+  n4:'Provera orbitera: silueta Burana v3.8 u planu i profilu poklapa se sa orbiterom u STL modelu Energije (odnos raspona i dužine je 0,658 u oba modela), pa je v3.8 zadržan i postavljen u položaj orbitera iz STL modela. Razmera Energije određena je prema dužini tog orbitera (36,36 m).',
+  srcTitle:'Izvori i zasluge',
+  src1:'Buran OK-1K1, model v3.8: Made by Claude, prompted by Zoran Mudrinić.',
+  src2:'Raketa nosač Energija: 3D model „Energija–Buran“ (STL) preuzet sa sajta 3d-print.de.am; autor i licenca nisu utvrđeni. Za prikaz je smanjen broj poligona, razmera je usklađena sa orbiterom, boje su prilagođene prema referentnim fotografijama, a natpis i kvadrati su naknadno dodati kao tekstura (nisu deo originalnog STL-a).',
+  src3:'Space Shuttle (D), vrata tovarnog prostora, Canadarm, ODS, Payload, EVA odelo, spoljni rezervoar i SRB: NASA 3D Resources (science.nasa.gov/3d-resources: „Space Shuttle (D)“, „Space Shuttle Parts“, „Space Shuttle Remote Manipulator System (Canadarm)“).',
+  src4:'Raspored komponenti u sceni, osvetljenje i interfejs: Made by Claude, prompted by Zoran Mudrinić.',
+  discTitle:'Napomena o nepristrasnosti i izvorima',
+  disc:'Ovaj prikaz služi isključivo u informativne i edukativne svrhe. Pojedini elementi (na primer vrata tovarnog prostora, raspored komponenti, položaj ET i SRB, kao i očitavanja mera) prilagođeni su radi poređenja i orijentacioni su. Prikaz ne predstavlja zvaničnu podršku niti stav agencije NASA ili bilo koje druge institucije i ne rangira niti vrednuje nijedan od prikazanih sistema.',
+  credit:'Buran OK-1K1: Made by Claude, prompted by Zoran Mudrinić • Energija: STL (3d-print.de.am) • Space Shuttle i komponente: NASA 3D Resources • Informativni prikaz, bez zvanične podrške NASA ili drugih institucija',
+  errFile:'Modeli se ne mogu učitati direktno iz fajla (ograničenje pregledača). Otvorite stranicu preko veb-linka (GitHub Pages / Netlify) ili lokalnog servera.',
+  errLoad:'Greška pri učitavanju fajla: ', errHint:'. Proverite da su svi GLB fajlovi u istom folderu kao ova stranica (imena bez razmaka i zagrada), pa osvežite.'
+ },
+ en:{
+  htmlLang:'en', pageTitle:'Buran OK-1K1 and Space Shuttle – side-by-side 3D view, 360°',
+  pageDesc:'Side-by-side engineering view of two orbiters at the same scale: the Soviet Buran (OK-1K1) and the American Space Shuttle, with their launch configurations (Energia and ET + SRB).',
+  titleMain:'BURAN OK-1K1 • SPACE SHUTTLE', loadTitle:'BURAN • SPACE SHUTTLE',
+  subtitle:'Side-by-side view at the same scale • orbiters aligned at the underside of the fuselage',
+  tagB:'BURAN OK-1K1', tagBs:'USSR', tagS:'SPACE SHUTTLE', tagSs:'USA',
+  hint:'Drag to rotate • two fingers or scroll wheel: zoom and pan',
+  loading:'Loading two 3D models…', preparing:'Preparing the view…',
+  focus:'Focus', fBoth:'Both systems', fBuran:'Buran', frame:'Framing', frOrb:'Orbiters', frFull:'Launch stacks',
+  view:'View', vAll:'Full', vNose:'Nose', vTop:'Top', vBelly:'Bottom', vAft:'Rear', vSide:'Side', vBay:'Payload bay', vArm:'Canadarm',
+  auto:'⟳ Rotate', speed:'Speed', angle:'Angle', comps:'Components', tags:'Labels', info:'Data & sources', reset:'Reset',
+  compTitle:'Components and configurations', secB:'Buran', secS:'Space Shuttle',
+  cStackB:'Launch configuration: Energia + Buran', cStackBS:'Energia launch vehicle (core stage and 4 strap-on boosters); Buran placed as in the STL model',
+  cStackS:'Launch configuration: ET + 2 SRBs', cStackSS:'External tank (ET) and two solid rocket boosters (SRBs)',
+  cStackBusy:'Loading components…',
+  cDoors:'Open the payload bay doors',
+  cArm:'Canadarm (RMS)', cArmS:'Manipulator arm, stowed along the port side of the payload bay',
+  cOds:'Orbiter Docking System (ODS)', cOdsS:'Docking assembly at the forward end of the payload bay',
+  cPay:'Payload bay fittings', cPayS:'NASA part "Payload" (small assemblies, not a cargo element)',
+  cEva:'EVA-suited astronaut', cEvaS:'Scale reference (about 1.85 m)',
+  qOrb:'Orbiters only', qFull:'Both launch stacks',
+  compNote:'The interior components (doors, Canadarm, ODS, EVA) apply to the Space Shuttle only: this scene has no payload bay model for Buran. The launch configurations can be switched on independently. The view compares shapes and the available models; it does not rate either system.',
+  infoTitle:'Dimensions measured on the 3D models', thB:'Buran', thS:'Shuttle',
+  rLen:'Orbiter length', rSpan:'Wingspan', rH:'Height (landing gear retracted)', rStack:'Launch stack length (without orbiter)',
+  n1:'Values are read from the model geometry; they are approximate and may differ from official figures. The launch stack length appears only while the corresponding configuration is switched on.',
+  n2:'The level of detail differs: Buran v3.8 is a reconstruction based on publicly available sources, while the Space Shuttle, its components, the ET and the SRBs are NASA 3D models. The Energia model is an STL of unknown authorship, so its accuracy is unconfirmed.',
+  n3:'Both systems are lit by the same lights and shown with the same camera. The Energia colours follow the supplied photographs. A red "ЭНЕРГИЯ" inscription (colour matched to the "СССР" marking on the Buran wing) and two diagonal black photogrammetric squares were added to the core stage, based on the supplied photographs and illustrations of the Energia–Buran launch configuration (flight of 15 Nov 1988). The exact position and size of the markings were estimated from the images and are not confirmed by documentation.',
+  n4:'Orbiter check: the Buran v3.8 outline in plan and profile coincides with the orbiter in the Energia STL model (wingspan-to-length ratio is 0.658 in both), so v3.8 was kept and placed at the orbiter position of the STL model. The Energia scale is set by the length of that orbiter (36.36 m).',
+  srcTitle:'Sources and credits',
+  src1:'Buran OK-1K1, model v3.8: Made by Claude, prompted by Zoran Mudrinić.',
+  src2:'Energia launch vehicle: 3D model "Energia–Buran" (STL) obtained from the website 3d-print.de.am; author and licence not established. For display the polygon count was reduced, the scale was matched to the orbiter and the colours were adapted to reference photographs; the inscription and squares were added afterwards as a texture (they are not part of the original STL).',
+  src3:'Space Shuttle (D), payload bay doors, Canadarm, ODS, Payload, EVA suit, external tank and SRB: NASA 3D Resources (science.nasa.gov/3d-resources: "Space Shuttle (D)", "Space Shuttle Parts", "Space Shuttle Remote Manipulator System (Canadarm)").',
+  src4:'Placement of components in the scene, lighting and interface: Made by Claude, prompted by Zoran Mudrinić.',
+  discTitle:'Note on impartiality and sources',
+  disc:'This view is provided for informational and educational purposes only. Some elements (for example the payload bay doors, the arrangement of components, the position of the ET and SRBs, and the measurement read-outs) were adapted for comparison and are approximate. The view does not constitute an endorsement by, or the position of, NASA or any other institution, and it neither ranks nor evaluates any of the systems shown.',
+  credit:'Buran OK-1K1: Made by Claude, prompted by Zoran Mudrinić • Energia: STL (3d-print.de.am) • Space Shuttle and components: NASA 3D Resources • Informational view, not endorsed by NASA or any other institution',
+  errFile:'The models cannot be loaded directly from a file (browser restriction). Open the page through a web link (GitHub Pages / Netlify) or a local server.',
+  errLoad:'Error loading file: ', errHint:'. Check that all GLB files are in the same folder as this page (names without spaces or brackets), then reload.'
+ },
+ de:{
+  htmlLang:'de', pageTitle:'Buran OK-1K1 und Space Shuttle – 3D-Gegenüberstellung, 360°',
+  pageDesc:'Technische Gegenüberstellung zweier Orbiter im gleichen Maßstab: sowjetische Buran (OK-1K1) und amerikanisches Space Shuttle, mit ihren Startkonfigurationen (Energija und ET + SRB).',
+  titleMain:'BURAN OK-1K1 • SPACE SHUTTLE', loadTitle:'BURAN • SPACE SHUTTLE',
+  subtitle:'Gegenüberstellung im gleichen Maßstab • Orbiter an der Rumpfunterseite ausgerichtet',
+  tagB:'BURAN OK-1K1', tagBs:'UdSSR', tagS:'SPACE SHUTTLE', tagSs:'USA',
+  hint:'Ziehen zum Drehen • zwei Finger oder Mausrad: Zoom und Verschieben',
+  loading:'Zwei 3D-Modelle werden geladen…', preparing:'Ansicht wird vorbereitet…',
+  focus:'Fokus', fBoth:'Beide Systeme', fBuran:'Buran', frame:'Ausschnitt', frOrb:'Orbiter', frFull:'Startsysteme',
+  view:'Ansicht', vAll:'Gesamt', vNose:'Bug', vTop:'Oben', vBelly:'Unten', vAft:'Heck', vSide:'Seite', vBay:'Nutzlastbucht', vArm:'Canadarm',
+  auto:'⟳ Drehen', speed:'Tempo', angle:'Winkel', comps:'Komponenten', tags:'Beschriftung', info:'Maße & Quellen', reset:'Zurücksetzen',
+  compTitle:'Komponenten und Konfigurationen', secB:'Buran', secS:'Space Shuttle',
+  cStackB:'Startkonfiguration: Energija + Buran', cStackBS:'Trägerrakete Energija (Zentralstufe und 4 seitliche Booster); Buran wie im STL-Modell angeordnet',
+  cStackS:'Startkonfiguration: ET + 2 SRB', cStackSS:'Außentank (ET) und zwei Feststoffbooster (SRB)',
+  cStackBusy:'Komponenten werden geladen…',
+  cDoors:'Nutzlastbuchttore öffnen',
+  cArm:'Canadarm (RMS)', cArmS:'Manipulatorarm, entlang der linken Seite der Nutzlastbucht verstaut',
+  cOds:'Orbiter Docking System (ODS)', cOdsS:'Kopplungsbaugruppe am vorderen Ende der Nutzlastbucht',
+  cPay:'Bauteile der Nutzlastbucht', cPayS:'NASA-Teil „Payload“ (kleine Baugruppen, keine Fracht)',
+  cEva:'Astronaut im EVA-Anzug', cEvaS:'Größenvergleich (ca. 1,85 m)',
+  qOrb:'Nur Orbiter', qFull:'Beide Startsysteme',
+  compNote:'Die inneren Komponenten (Tore, Canadarm, ODS, EVA) betreffen nur das Space Shuttle: Für Buran enthält diese Szene kein Modell der Nutzlastbucht. Die Startkonfigurationen lassen sich unabhängig voneinander einschalten. Die Ansicht vergleicht Formen und verfügbare Modelle; sie bewertet keines der Systeme.',
+  infoTitle:'An den 3D-Modellen gemessene Maße', thB:'Buran', thS:'Shuttle',
+  rLen:'Länge des Orbiters', rSpan:'Spannweite', rH:'Höhe (Fahrwerk eingefahren)', rStack:'Länge des Startsystems (ohne Orbiter)',
+  n1:'Die Werte stammen aus der Modellgeometrie; sie sind Näherungswerte und können von offiziellen Angaben abweichen. Die Länge des Startsystems erscheint nur, solange die jeweilige Konfiguration eingeschaltet ist.',
+  n2:'Der Detailgrad unterscheidet sich: Buran v3.8 ist eine Rekonstruktion auf Basis öffentlich zugänglicher Quellen; das Space Shuttle, seine Komponenten, der ET und die SRB sind 3D-Modelle der NASA. Das Energija-Modell ist ein STL-Modell unbekannter Herkunft; seine Genauigkeit ist nicht bestätigt.',
+  n3:'Beide Systeme werden mit denselben Lichtern und derselben Kamera dargestellt. Die Farben der Energija folgen den bereitgestellten Fotografien. Auf der Zentralstufe wurden ein roter Schriftzug „ЭНЕРГИЯ“ (Farbton an die Markierung „СССР“ auf dem Buran-Flügel angepasst) und zwei diagonale schwarze Quadrate zur fotogrammetrischen Ausrichtung ergänzt, nach den bereitgestellten Fotografien und Illustrationen der Startkonfiguration Energija–Buran (Flug vom 15.11.1988). Genaue Position und Größe der Markierungen wurden anhand der Bilder geschätzt und sind nicht durch Dokumentation bestätigt.',
+  n4:'Prüfung des Orbiters: Die Kontur der Buran v3.8 in Draufsicht und Profil stimmt mit dem Orbiter im Energija-STL-Modell überein (Verhältnis Spannweite zu Länge in beiden 0,658); daher wurde v3.8 beibehalten und an der Position des Orbiters im STL-Modell platziert. Der Maßstab der Energija ergibt sich aus der Länge dieses Orbiters (36,36 m).',
+  srcTitle:'Quellen und Urheber',
+  src1:'Buran OK-1K1, Modell v3.8: Made by Claude, prompted by Zoran Mudrinić.',
+  src2:'Trägerrakete Energija: 3D-Modell „Energija–Buran“ (STL) von der Website 3d-print.de.am; Urheber und Lizenz nicht ermittelt. Für die Darstellung wurde die Polygonzahl reduziert, der Maßstab dem Orbiter angepasst und die Farbgebung nach Referenzfotos angelehnt; Schriftzug und Quadrate wurden nachträglich als Textur ergänzt (sie sind nicht Teil der ursprünglichen STL-Datei).',
+  src3:'Space Shuttle (D), Nutzlastbuchttore, Canadarm, ODS, Payload, EVA-Anzug, Außentank und SRB: NASA 3D Resources (science.nasa.gov/3d-resources: „Space Shuttle (D)“, „Space Shuttle Parts“, „Space Shuttle Remote Manipulator System (Canadarm)“).',
+  src4:'Anordnung der Komponenten in der Szene, Beleuchtung und Oberfläche: Made by Claude, prompted by Zoran Mudrinić.',
+  discTitle:'Hinweis zu Unparteilichkeit und Quellen',
+  disc:'Diese Darstellung dient ausschließlich Informations- und Bildungszwecken. Einzelne Elemente (z. B. die Nutzlastbuchttore, die Anordnung der Komponenten, die Position von ET und SRB sowie die Messwerte) wurden für den Vergleich angepasst und sind Näherungen. Die Darstellung stellt weder eine Billigung noch eine Position der NASA oder einer anderen Institution dar und reiht oder bewertet keines der gezeigten Systeme.',
+  credit:'Buran OK-1K1: Made by Claude, prompted by Zoran Mudrinić • Energija: STL (3d-print.de.am) • Space Shuttle und Komponenten: NASA 3D Resources • Informative Darstellung, ohne Billigung durch die NASA oder andere Institutionen',
+  errFile:'Die Modelle können nicht direkt aus einer Datei geladen werden (Browser-Einschränkung). Bitte die Seite über einen Web-Link (GitHub Pages / Netlify) oder einen lokalen Server öffnen.',
+  errLoad:'Fehler beim Laden der Datei: ', errHint:'. Bitte prüfen, ob alle GLB-Dateien im selben Ordner wie diese Seite liegen (Namen ohne Leerzeichen und Klammern), und neu laden.'
+ }
+};
+let LANG = 'sr';
+(function pickLang(){
+  let l = new URLSearchParams(location.search).get('lang');
+  if(!l){ try{ l = localStorage.getItem('bsLang'); }catch(e){} }
+  LANG = I18N[l] ? l : 'sr';
+})();
+const t = k => (I18N[LANG][k] ?? I18N.sr[k] ?? k);
+const $ = id => document.getElementById(id);
+
+/* lansirne konfiguracije: B = Energija + Buran, S = ET + 2 SRB + Shuttle */
+const STK = {
+  B:{on:false, state:'none', grp:null, own:new THREE.Box3(), full:new THREE.Box3(), cb:'cStackB', small:'stackSmallB', txt:'cStackBS', mk:'mKB'},
+  S:{on:false, state:'none', grp:null, own:new THREE.Box3(), full:new THREE.Box3(), cb:'cStackS', small:'stackSmallS', txt:'cStackSS', mk:'mKS'}
+};
+const MEAS = {};      // id -> metri; ispis zavisi od jezika (zarez u SR/DE, tačka u EN)
+const fmtM = v => (LANG==='en' ? v.toFixed(1) : v.toFixed(1).replace('.',',')) + ' m';
+function setMeas(id, v){ if(v==null) delete MEAS[id]; else MEAS[id]=v; const el=$(id); if(el) el.textContent = v==null ? '–' : fmtM(v); }
+function renderMeas(){ for(const id in MEAS){ const el=$(id); if(el) el.textContent = fmtM(MEAS[id]); } }
+function refreshSmall(){
+  for(const k of ['B','S']){ const st=STK[k], el=$(st.small); el.textContent = st.state==='loading' ? t('cStackBusy') : t(st.txt); el.classList.toggle('busy', st.state==='loading'); }
+}
+function applyLang(l, save){
+  if(!I18N[l]) return; LANG = l;
+  if(save){ try{ localStorage.setItem('bsLang', l); }catch(e){} }
+  document.documentElement.lang = t('htmlLang'); document.title = t('pageTitle');
+  const md = document.querySelector('meta[name="description"]'); if(md) md.content = t('pageDesc');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{ e.textContent = t(e.dataset.i18n); });
+  $('tagB').innerHTML = t('tagB') + '<small>' + t('tagBs') + '</small>';
+  $('tagS').innerHTML = t('tagS') + '<small>' + t('tagSs') + '</small>';
+  $('thB').textContent = t('thB'); $('thS').textContent = t('thS');
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l ? 'true':'false'));
+  refreshSmall(); renderMeas();
+  if(window.__relayout) window.__relayout();
+}
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang, true));
+applyLang(LANG, false);
+
+/* =====================================================================
+   MODELI I FAJLOVI (svi u istom folderu kao ova stranica)
+   ===================================================================== */
+const LITE = new URLSearchParams(location.search).get('q') === 'fb';    // ?q=fb: laka varijanta Burana
 const BURAN_URL   = LITE ? './Buran_v38_fb.glb' : './Buran_v38_hq.glb';
 const SHUTTLE_URL = './Space_Shuttle_D.glb';
+const ENERGIA_URL = './Energia_stack.glb';
+const PART_URL = {
+  doorP:'./Shuttle_door_prt.glb', doorS:'./Shuttle_door_stb.glb', arm:'./Shuttle_Canadarm.glb', ods:'./Shuttle_ODS.glb',
+  pay:'./Shuttle_Payload.glb', eva:'./Shuttle_EVA_suit.glb', et:'./Shuttle_External_tank.glb', srb:'./Shuttle_SRB.glb'
+};
 const EXPECT = {b: LITE ? 2.78e6 : 10.3e6, s: 2.47e6};
 const DRACO_PATH = window.__DRACO_PATH || 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/';
-
-const GAP = 10;                 // metara razmaka između vrhova krila
-const IN = 0.0254;              // Shuttle model je u inčima
-
-const $ = id => document.getElementById(id);
+const GAP = 10;                 // metara razmaka između vrhova krila orbitera
+const IN = 0.0254;              // NASA modeli su u inčima
 const canvas = $('c');
 
-/* ---- renderer ---- */
+/* ---- renderer, scena, svetla (jednaka za oba sistema) ---- */
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer: !!window.__KEEP});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.setClearColor(0x000000, 0);
-
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.62;
-
-/* ---- jedinstveno studijsko osvetljenje za oba vozila ---- */
 const key  = new THREE.DirectionalLight(0xffffff, 2.0);  key.position.set(-18, 30, 22);  scene.add(key);
 const fill = new THREE.DirectionalLight(0xdfe8ff, 0.75); fill.position.set(25, 8, -20);  scene.add(fill);
 const rim  = new THREE.DirectionalLight(0xffffff, 0.8);  rim.position.set(0, 10, -35);   scene.add(rim);
@@ -191,25 +404,22 @@ const under= new THREE.DirectionalLight(0xffffff, 1.15); under.position.set(6, -
 const under2=new THREE.DirectionalLight(0xe8eefc, 0.55); under2.position.set(-14, -20, -22); scene.add(under2);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8892a0, 0.35));
 
-/* ---- kamera i kontrole ---- */
 const camera = new THREE.PerspectiveCamera(38, 1, 0.3, 1200);
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9; controls.panSpeed = 0.8;
-controls.screenSpacePanning = true;
-controls.minPolarAngle = 0.001; controls.maxPolarAngle = Math.PI - 0.001;
-controls.minDistance = 4; controls.maxDistance = 260;
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.rotateSpeed = 0.8; controls.zoomSpeed = 0.9; controls.panSpeed = 0.8;
+controls.screenSpacePanning = true; controls.minPolarAngle = 0.001; controls.maxPolarAngle = Math.PI - 0.001;
+controls.minDistance = 3; controls.maxDistance = 360;
 controls.touches = {ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN};
 controls.autoRotate = true; controls.autoRotateSpeed = 1.0;
 
-/* ---- scena: pozicije se računaju posle učitavanja ---- */
-const S = {   // svet u metrima; nos svih vozila gleda ka +Z, gore je +Y
-  L: 37, mid: new THREE.Vector3(), cB: new THREE.Vector3(), cS: new THREE.Vector3(),
-  boxB: new THREE.Box3(), boxS: new THREE.Box3(), ready:false
-};
-let focus = 'both', viewName = 'all';
+/* ---- stanje scene (pozicije se računaju posle učitavanja) ---- */
+const S = {L:37, mid:new THREE.Vector3(), cB:new THREE.Vector3(), cS:new THREE.Vector3(),
+  boxB:new THREE.Box3(), boxS:new THREE.Box3(), ready:false};
+let focus = 'both', viewName = 'all', frameFull = false;
+let buranRoot = null, shuttleRoot = null, wrapRoot = null;
 
-/* pogledi: az = ugao od nosa (+Z) ka +X (stepeni), el = elevacija, d = rastojanje u dužinama vozila, at = pomak cilja u dužinama */
+/* pogledi: az = ugao od nosa (+Z) ka +X, el = elevacija, d = rastojanje u dužinama vozila, at = pomak cilja u dužinama.
+   Za fokus na Shuttle azimut se ogleda, jer je Shuttle desno od Burana (spoljna strana je +X). */
 const VIEWS = {
   single:{
     all:  {az: 40, el: 16, d:1.75,at:[0,-.03,0]},
@@ -217,7 +427,9 @@ const VIEWS = {
     top:  {az:180, el: 86, d:1.25,at:[0,0,0]},
     belly:{az: 10, el:-76, d:1.3, at:[0,0,.02]},
     aft:  {az:-154,el: 12, d:.80, at:[0,.02,-.42]},
-    side: {az:-90, el:  4, d:1.3, at:[0,0,0]}
+    side: {az:-90, el:  4, d:1.3, at:[0,0,0]},
+    bay:  {az:-28, el: 62, d:1.0, at:[0,-.10,.03]},
+    arm:  {az:-72, el: 38, d:.62, at:[.066,-.07,.05]}
   },
   both:{
     all:  {az: 30, el: 20, d:1.95,at:[0,-.03,0]},
@@ -228,45 +440,102 @@ const VIEWS = {
     side: {az:-62, el: 10, d:1.95,at:[0,0,0]}
   }
 };
-function aspectK(f=focus){   // u uspravnom (portrait) prikazu kamera se udaljava srazmerno užem vidnom polju
+const FIT_VIEWS = ['all','side','top','belly','aft'];      // pogledi koji se automatski uklapaju u kadar
+function aspectK(f=focus){
   const a = camera.aspect, th = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   const kb = Math.min(3, Math.max(1, (0.613/(th*a))/1.55));
   return f==='both' ? kb : 1 + (kb-1)*0.55;
 }
-function pose(view=viewName, f=focus){
-  const v = (f==='both'? VIEWS.both : VIEWS.single)[view];
-  const base = f==='buran' ? S.cB : f==='shuttle' ? S.cS : S.mid;
-  const tgt = new THREE.Vector3(base.x + v.at[0]*S.L, base.y + v.at[1]*S.L, base.z + v.at[2]*S.L);
-  const az = THREE.MathUtils.degToRad(f==='shuttle' ? -v.az : v.az), el = THREE.MathUtils.degToRad(v.el);
-  const dist = v.d * S.L * aspectK();
-  const dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el));
-  return {p: tgt.clone().add(dir.multiplyScalar(dist)), t: tgt};
+/* okvir vozila: orbiter, ili orbiter + lansirni sklop ako je uključen i kadar je "Lansirni sklopovi" */
+function orbBox(k){ return k==='B' ? S.boxB : S.boxS; }
+function sysBox(k){ const st=STK[k]; return (frameFull && st.on && st.state==='ready') ? st.full : orbBox(k); }
+function labelBox(k){ const st=STK[k]; return (st.on && st.state==='ready') ? st.full : orbBox(k); }
+const _fc = new THREE.PerspectiveCamera(), _pv = new THREE.Vector3();
+function ndcExtent(cam, box){
+  let x0=9,x1=-9,y0=9,y1=-9, ok=true;
+  for(const x of [box.min.x,box.max.x]) for(const y of [box.min.y,box.max.y]) for(const z of [box.min.z,box.max.z]){
+    _pv.set(x,y,z).project(cam); if(_pv.z>1) ok=false;
+    x0=Math.min(x0,_pv.x); x1=Math.max(x1,_pv.x); y0=Math.min(y0,_pv.y); y1=Math.max(y1,_pv.y);
+  }
+  return {x0,x1,y0,y1,ok};
 }
-/* u pojedinačnom fokusu drugo vozilo se postepeno gasi da ne zaklanja siluetu */
+function fitDist(dir, tgt, d0, boxes, both){
+  _fc.fov = camera.fov; _fc.aspect = camera.aspect; _fc.near = .3; _fc.far = 1200; _fc.updateProjectionMatrix();
+  const GOAL = both ? 0.95 : 0.86, HI = both ? 0.98 : 0.92, LO = both ? 0.90 : -1; let d = d0;
+  for(let i=0;i<18;i++){
+    _fc.position.copy(tgt).addScaledVector(dir, d); _fc.lookAt(tgt); _fc.updateMatrixWorld(true);
+    let m = 0, ok = true; for(const bx of boxes){ const e = ndcExtent(_fc, bx); ok = ok && e.ok; m = Math.max(m, Math.abs(e.x0),Math.abs(e.x1),Math.abs(e.y0),Math.abs(e.y1)); }
+    if(!ok){ d *= 1.3; continue; }
+    if(m > HI){ d *= Math.max(1.02, m/GOAL); }
+    else if(m < LO){ d *= Math.max(0.5, m/GOAL); }      // sa lansirnim sklopom kadar se i približava
+    else break;
+  }
+  return d;
+}
+function pose(view=viewName, f=focus){
+  const v = (f==='both' ? VIEWS.both : VIEWS.single)[view];
+  const special = view==='bay' || view==='arm';                    // sklopovi tovarnog prostora: samo Shuttle, bez lansirnih sklopova
+  const U = new THREE.Box3(), BL = []; let usesStack = false;
+  for(const k of ['B','S']){
+    if((k==='B' && f==='shuttle') || (k==='S' && f==='buran')) continue;
+    const b = special ? orbBox(k) : sysBox(k); U.union(b); BL.push(b); if(b===STK[k].full) usesStack = true;
+  }
+  const size = U.getSize(new THREE.Vector3()), ctr = U.getCenter(new THREE.Vector3());
+  const base = special ? S.cS : (f==='buran' ? S.cB : f==='shuttle' ? S.cS : S.mid);
+  const c = (special || !usesStack) ? base : ctr;
+  const tgt = new THREE.Vector3(c.x + v.at[0]*S.L, c.y + v.at[1]*S.L, c.z + v.at[2]*S.L);
+  if(usesStack && (view==='nose' || view==='aft')){ tgt.z = c.z + Math.sign(v.at[2]||1)*size.z*0.36; tgt.y = c.y; }
+  const az = THREE.MathUtils.degToRad(f==='shuttle' ? -v.az : v.az), el = THREE.MathUtils.degToRad(v.el);
+  const dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el));
+  let dist = v.d * S.L * aspectK(f);
+  if(usesStack){ const ref = Math.max(size.x, size.z); dist *= Math.max(1, ref/ (f==='both' ? 58 : 37) ) * (view==='nose'||view==='aft' ? 0.9 : 1); }
+  if(FIT_VIEWS.includes(view) || (usesStack && view==='nose')) dist = fitDist(dir, tgt, dist, BL, usesStack);
+  return {p: tgt.clone().addScaledVector(dir, dist), t: tgt};
+}
+
+/* kada je fokus na jednom sistemu, drugi se postepeno gasi da ne zaklanja siluetu */
 const fade = {B:{root:null,v:1,to:1}, S:{root:null,v:1,to:1}};
 function setFade(f, v){
   f.root.traverse(o=>{ if(o.isMesh){ const m=o.material; if(m.userData.t0===undefined) m.userData.t0=m.transparent;
-    m.transparent = v<0.999 ? true : m.userData.t0; m.opacity = v; m.depthWrite = v>0.6 || !m.userData.t0 ? true : false; } });
+    m.transparent = v<0.999 ? true : m.userData.t0; m.opacity = v; m.depthWrite = (v>0.6 || !m.userData.t0); } });
   f.root.visible = v>0.01;
 }
 function updateFocusVis(){ fade.B.to = focus==='shuttle' ? 0 : 1; fade.S.to = focus==='buran' ? 0 : 1; }
 let tween = null;
 function flyTo(instant=false){
-  if(!S.ready) return;
-  updateFocusVis();
+  if(!S.ready) return; updateFocusVis();
   const q = pose();
   if(instant){ camera.position.copy(q.p); controls.target.copy(q.t); camera.lookAt(q.t); controls.update(); return; }
   tween = {t0:performance.now(), dur:1300, p0:camera.position.clone(), t0v:controls.target.clone(), p1:q.p, t1:q.t};
 }
 const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
-
-/* pan ograničen oko scene */
 controls.addEventListener('change', ()=>{
   if(!S.ready) return;
-  const lim = new THREE.Box3(new THREE.Vector3(-60,-30,-45), new THREE.Vector3(60,40,45));
+  const lim = new THREE.Box3(new THREE.Vector3(-80,-50,-70), new THREE.Vector3(80,50,70));
   const c = controls.target.clone(); lim.clampPoint(c, c);
   const d = c.sub(controls.target); if(d.lengthSq()>0){controls.target.add(d); camera.position.add(d);}
 });
+
+/* =====================================================================
+   RASPORED: platno zauzima samo slobodan prostor (ispod naslova, iznad donje trake,
+   pored bočnog panela), pa model i oznake nikad ne ulaze pod kontrole.
+   ===================================================================== */
+const CR = {x:0, y:0, w:innerWidth, h:innerHeight};
+function layout(){
+  const W = innerWidth, H = innerHeight;
+  const ti = document.querySelector('.title').getBoundingClientRect(), lg = $('lang').getBoundingClientRect(), pn = document.querySelector('.panel').getBoundingClientRect();
+  let top = Math.max(ti.bottom, lg.bottom) + 6, bottom = pn.top - 6, left = 0, right = W;
+  if(W >= 760) for(const id of ['comp','info']){ const el=$(id); if(el.classList.contains('show')){ const r=el.getBoundingClientRect();
+    if(r.left + r.width/2 < W/2) left = Math.max(left, r.right + 10); else right = Math.min(right, r.left - 10); } }
+  if(bottom - top < 140) bottom = top + 140;
+  CR.x = left; CR.y = top; CR.w = Math.max(220, right-left); CR.h = Math.max(140, bottom-top);
+  canvas.style.left = CR.x+'px'; canvas.style.top = CR.y+'px'; canvas.style.width = CR.w+'px'; canvas.style.height = CR.h+'px';
+  renderer.setSize(CR.w, CR.h, false);
+  camera.aspect = CR.w/CR.h; camera.fov = camera.aspect < 0.8 ? 50 : 38; camera.updateProjectionMatrix();
+  const h = $('hint'); h.style.top = (CR.y + 8) + 'px';
+}
+window.__relayout = ()=>{ layout(); };
+addEventListener('resize', ()=>{ layout(); if(S.ready && !tween) flyTo(true); });
 
 /* ---- UI ---- */
 const bAuto=$('bAuto'), speed=$('speed'), azim=$('azim'), azv=$('azv');
@@ -274,13 +543,30 @@ function setAuto(on){controls.autoRotate = on; bAuto.setAttribute('aria-pressed'
 bAuto.onclick = ()=>{tween=null; setAuto(!controls.autoRotate);};
 speed.oninput = ()=>{controls.autoRotateSpeed = +speed.value;};
 controls.addEventListener('start', ()=>{ tween=null; setAuto(false); hideHint(); });
-
 function mark(seg, attr, val){ document.querySelectorAll('#'+seg+' button').forEach(b=>b.classList.toggle('on', b.dataset[attr]===val)); }
-document.querySelectorAll('#segFocus button').forEach(b=>b.onclick=()=>{ focus=b.dataset.focus; mark('segFocus','focus',focus); setAuto(false); flyTo(); });
-document.querySelectorAll('#segView button').forEach(b=>b.onclick=()=>{ viewName=b.dataset.view; mark('segView','view',viewName); setAuto(false); flyTo(); });
-$('bReset').onclick = ()=>{ focus='both'; viewName='all'; mark('segFocus','focus',focus); mark('segView','view',viewName); speed.value=1; controls.autoRotateSpeed=1; flyTo(); setTimeout(()=>setAuto(true),1400); };
+function setFocus(f){ focus=f; mark('segFocus','focus',f); }
+function setView(v){ viewName=v; mark('segView','view',v); }
+function setFrame(m){ frameFull = (m==='full'); mark('segFrame','frame',m); }
+document.querySelectorAll('#segFocus button').forEach(b=>b.onclick=()=>{ setFocus(b.dataset.focus); setAuto(false); flyTo(); });
+document.querySelectorAll('#segView button').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.view;
+  if((v==='bay'||v==='arm') && focus!=='shuttle') setFocus('shuttle');      // sklopovi postoje samo kod Shuttle-a
+  if(v==='bay'||v==='arm'){ ensureInteriorVisible(); }
+  setView(v); setAuto(false); flyTo();
+});
+document.querySelectorAll('#segFrame button').forEach(b=>b.onclick=async ()=>{
+  const m=b.dataset.frame; setAuto(false);
+  if(m==='full'){                                                          // kadar na lansirne sklopove: uključi ih za vozila u fokusu
+    const need=[]; if(focus!=='shuttle' && !STK.B.on) need.push('B'); if(focus!=='buran' && !STK.S.on) need.push('S');
+    setFrame('full'); await Promise.all(need.map(k=>setStack(k,true,true)));
+  } else setFrame('orb');
+  flyTo();
+});
+$('qOrb').onclick  = ()=>{ setFrame('orb');  setStack('B',false,true); setStack('S',false,true); setFocus('both'); setAuto(false); flyTo(); };
+$('qFull').onclick = async ()=>{ setFocus('both'); setFrame('full'); setAuto(false); await Promise.all([setStack('B',true,true), setStack('S',true,true)]); flyTo(); };
+$('bReset').onclick = ()=>{ setFocus('both'); setView('all'); setFrame('orb'); speed.value=1; controls.autoRotateSpeed=1; setDoors(false);
+  setStack('B',false,true); setStack('S',false,true); flyTo(); setTimeout(()=>setAuto(true),1400); };
 
-/* kliznik ugla: ručno okretanje oko cilja u punom krugu 0–360° */
 function camAz(){ const v = camera.position.clone().sub(controls.target); return (THREE.MathUtils.radToDeg(Math.atan2(v.x, v.z)) + 360) % 360; }
 azim.oninput = ()=>{
   tween=null; setAuto(false);
@@ -293,135 +579,153 @@ let lastAz = -1;
 function syncAz(){ const a = Math.round(camAz()); if(a!==lastAz && document.activeElement!==azim){ lastAz=a; azim.value=a; azv.textContent=a+'°'; } else if(document.activeElement===azim){ azv.textContent=azim.value+'°'; } }
 
 const tagB=$('tagB'), tagS=$('tagS'); let tagsOn=true;
-$('bTags').onclick = e=>{ tagsOn=!tagsOn; e.currentTarget.setAttribute('aria-pressed', tagsOn); tagB.style.opacity=tagS.style.opacity=tagsOn?1:0; };
-$('bInfo').onclick = e=>{ const on=!$('info').classList.contains('show'); $('info').classList.toggle('show',on); e.currentTarget.setAttribute('aria-pressed',on); };
+$('bTags').onclick = e=>{ tagsOn=!tagsOn; e.currentTarget.setAttribute('aria-pressed', tagsOn); };
+function togglePanel(id, btn){ const on=!$(id).classList.contains('show'); document.querySelectorAll('.side').forEach(p=>p.classList.remove('show'));
+  ['bComp','bInfo'].forEach(b=>$(b).setAttribute('aria-pressed','false')); if(on){ $(id).classList.add('show'); $(btn).setAttribute('aria-pressed','true'); }
+  layout(); if(S.ready){ tween=null; flyTo(true); } }
+$('bInfo').onclick = ()=>togglePanel('info','bInfo');
+$('bComp').onclick = ()=>togglePanel('comp','bComp');
+if(window.innerWidth >= 1100){ $('comp').classList.add('show'); $('bComp').setAttribute('aria-pressed','true'); }
+layout();
 
 const hint=$('hint'); let hintTimer;
 function showHint(){hint.classList.add('show'); hintTimer=setTimeout(hideHint,5500);}
 function hideHint(){hint.classList.remove('show'); clearTimeout(hintTimer);}
 
-function resize(){
-  const w = window.innerWidth, h = window.innerHeight;
-  renderer.setSize(w,h,false); camera.aspect = w/h;
-  camera.fov = w/h < 0.8 ? 50 : 38;
-  const bh = document.querySelector('.panel').offsetHeight + 30;
-  camera.setViewOffset(w,h,0,Math.round(bh*0.45),w,h);
-  camera.updateProjectionMatrix();
-}
-addEventListener('resize', ()=>{ resize(); });
-resize();
-
-/* ===== VRATA TOVARNOG PROSTORA (Shuttle) – procedurni dodatak =====
-   Koordinate u izvornom sistemu NASA modela (inči): +x nos, ±y raspon, +z gore.
-   Obris poprečnog preseka uzet je iz zadnje pregrade tovarnog prostora (x = -311) i iz
-   izmerenog obrisa trupa neposredno ispred (x = +430); vrata su izvlačena između ta dva preseka. */
-const X_AFT = -311.2, X_FWD = 423.2, SILL = [106.0, 20.2];
-const PROF_AFT = [[106,20.2],[105.4,40],[104,54.3],[99,62.1],[84,76],[69,84.8],[52,92],[34,97],[16,100.3],[0,101.0]];
-const PROF_FWD = [[106,20.2],[105.6,28],[104,33],[95,48.5],[80,65.5],[60,84.6],[40,94.2],[20,98.8],[0,101.2]];
-function resample(pts, n){
-  const c = new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],0)), false, 'centripetal');
-  return c.getSpacedPoints(n).map(v=>[v.x,v.y]);
-}
-function doorTexture(inner){
-  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const g = cv.getContext('2d');
-  g.fillStyle = inner ? '#cfd2d4' : '#f1f1ee'; g.fillRect(0,0,1024,256);
-  // blaga zrnavost
-  for(let i=0;i<9000;i++){ const a = Math.random()*0.05; g.fillStyle = 'rgba(' + (Math.random()<.5?'0,0,0':'255,255,255') + ',' + a + ')'; g.fillRect(Math.random()*1024, Math.random()*256, 2, 2); }
-  g.strokeStyle = inner ? 'rgba(90,95,100,.55)' : 'rgba(70,72,78,.55)';
-  if(inner){ // rebra radijatora: tanke linije po obimu
-    g.lineWidth = 1; for(let u=0; u<1024; u+=10){ g.beginPath(); g.moveTo(u,0); g.lineTo(u,256); g.stroke(); }
-    g.lineWidth = 2; g.strokeStyle='rgba(60,65,70,.7)'; for(const f of [.25,.5,.75]){ g.beginPath(); g.moveTo(f*1024,0); g.lineTo(f*1024,256); g.stroke(); }
-  } else {   // spojnice četiri segmenta vrata i ivice
-    g.lineWidth = 3; for(const f of [.25,.5,.75]){ g.beginPath(); g.moveTo(f*1024,0); g.lineTo(f*1024,256); g.stroke(); }
-    g.lineWidth = 2; g.strokeStyle='rgba(70,72,78,.45)'; g.beginPath(); g.moveTo(0,3); g.lineTo(1024,3); g.moveTo(0,253); g.lineTo(1024,253); g.stroke();
-    g.lineWidth = 1; g.strokeStyle='rgba(120,122,128,.28)';   // fini rastrer pločica
-    for(let u=0; u<1024; u+=16){ g.beginPath(); g.moveTo(u,0); g.lineTo(u,256); g.stroke(); }
-    for(let v=0; v<256; v+=16){ g.beginPath(); g.moveTo(0,v); g.lineTo(1024,v); g.stroke(); }
-  }
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-function buildDoor(side){   // side = +1 (y>0) ili -1 (y<0); geometrija relativno prema šarki
-  const N = 26, T = 2.4, c = [0, SILL[1]];
-  const A = resample(PROF_AFT, N), F = resample(PROF_FWD, N);
-  const outer = {pos:[], uv:[], idx:[]}, inner = {pos:[], uv:[], idx:[]}, edge = {pos:[], idx:[]};
-  const hinge = [SILL[0]*side, SILL[1]];
-  const P = (pr, x, k, thick)=>{   // tačka profila k na stanici x
-    let y = pr[k][0], z = pr[k][1];
-    if(thick){ const dy=y-c[0], dz=z-c[1], r=Math.hypot(dy,dz)||1, s=Math.max(0,(r-T))/r; y=c[0]+dy*s; z=c[1]+dz*s; }
-    return [x, side*y - hinge[0], z - hinge[1]];
-  };
-  const stations = [[X_AFT+0.6, A],[X_FWD-0.6, F]];
-  const make = (dst, thick)=>{
-    for(let s=0;s<2;s++) for(let k=0;k<=N;k++){
-      const p = P(stations[s][1], stations[s][0], k, thick);
-      dst.pos.push(...p); dst.uv.push(s, k/N);
-    }
-    for(let k=0;k<N;k++){ const a=k, b=k+1, c2=(N+1)+k, d=(N+1)+k+1; dst.idx.push(a,b,c2, b,d,c2); }
-  };
-  make(outer,false); make(inner,true);
-  // ivice: ivica šarke (k=0), središnja ivica (k=N), čeoni zatvarači
-  const strip = (pa, pb)=>{ const o = edge.pos.length/3; edge.pos.push(...pa[0],...pa[1],...pb[1],...pb[0]); edge.idx.push(o,o+1,o+2,o,o+2,o+3); };
-  for(const k of [0,N]) strip([P(A,X_AFT+.6,k,false),P(A,X_AFT+.6,k,true)],[P(F,X_FWD-.6,k,false),P(F,X_FWD-.6,k,true)]);
-  for(const [pr,x] of [[A,X_AFT+.6],[F,X_FWD-.6]]) for(let k=0;k<N;k++) strip([P(pr,x,k,false),P(pr,x,k,true)],[P(pr,x,k+1,false),P(pr,x,k+1,true)]);
-  const geo = d=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(d.pos,3)); if(d.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(d.uv,2)); g.setIndex(d.idx); g.computeVertexNormals(); return g; };
-  const go = geo(outer), gi = geo(inner), ge = geo(edge);
-  return {go, gi, ge, hinge};
-}
-function addDoors(shuttleScene){
-  const matO = new THREE.MeshStandardMaterial({map:doorTexture(false), color:0xffffff, roughness:.78, metalness:0, side:THREE.DoubleSide});
-  const matI = new THREE.MeshStandardMaterial({map:doorTexture(true),  color:0xffffff, roughness:.7,  metalness:0, side:THREE.DoubleSide});
-  const matE = new THREE.MeshStandardMaterial({color:0x8d9094, roughness:.8, metalness:0, side:THREE.DoubleSide});
-  const doors = [];
-  for(const side of [1,-1]){
-    const d = buildDoor(side);
-    const pivot = new THREE.Group(); pivot.position.set(0, d.hinge[0], d.hinge[1]); pivot.name = 'bayDoor'+(side>0?'L':'R');
-    pivot.add(new THREE.Mesh(d.go, matO), new THREE.Mesh(d.gi, matI), new THREE.Mesh(d.ge, matE));
-    shuttleScene.add(pivot); doors.push({pivot, side});
-  }
-  return doors;
-}
-function applyDoors(){ const a = ease(doorOpen) * DOOR_MAX; for(const d of doors) d.pivot.rotation.x = -d.side * a; }
+/* =====================================================================
+   KOMPONENTE SHUTTLE-a (koordinate izvornog NASA modela: inči, +x nos, ±y raspon (+y = levi bok), +z gore)
+   ===================================================================== */
+const comp = {doors:false, arm:true, ods:true, pay:true, eva:true};
+const G = {};              // grupe po komponenti
 let doors = [], doorOpen = 0, doorTarget = 0; const DOOR_MAX = THREE.MathUtils.degToRad(165);
-$('bDoors').onclick = e=>{ doorTarget = doorTarget ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', !!doorTarget); };
+function applyDoors(){ const a = ease(doorOpen) * DOOR_MAX; for(const d of doors) d.pivot.rotation.x = -d.side * a; }
+function setDoors(on){ doorTarget = on ? 1 : 0; comp.doors = on; $('cDoors').checked = on; }
+function ensureInteriorVisible(){ if(!comp.doors && (comp.arm||comp.ods||comp.pay||comp.eva)) setDoors(true); }
+$('cDoors').onchange = e=>setDoors(e.target.checked);
+for(const k of ['arm','ods','pay','eva']){
+  $('c'+k[0].toUpperCase()+k.slice(1)).onchange = e=>{ comp[k]=e.target.checked; if(G[k]) G[k].visible = comp[k]; if(comp[k]) ensureInteriorVisible(); };
+}
+$('cStackB').onchange = e=>setStack('B', e.target.checked);
+$('cStackS').onchange = e=>setStack('S', e.target.checked);
 
-/* ---- učitavanje ---- */
+const draco = new DRACOLoader(); draco.setDecoderPath(DRACO_PATH);
+const mk = ()=>{ const l=new GLTFLoader(); l.setDRACOLoader(draco); return l; };
+const loadGLB = (url, onProg)=>new Promise((res,rej)=>mk().load(url, res, ev=>onProg&&onProg(ev), e=>rej({e,url})));
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const prep = (root, front)=>root.traverse(o=>{ if(o.isMesh){ const m=o.material; if(front) m.side=THREE.FrontSide;
+  ['map','emissiveMap','metalnessMap','roughnessMap'].forEach(k=>{ if(m[k]) m[k].anisotropy=maxAniso; }); }});
+
+/* Vrata (NASA delovi, bez tekstura): bela spoljna strana, svetlosiva unutrašnja; šarka na ivici ležišta */
+function styleDoor(root){
+  root.traverse(o=>{ if(!o.isMesh) return; const m=o.material; m.side=THREE.DoubleSide;
+    if(m.name==='shut-doors-top'||m.name==='shut-doors-side'){ m.color.set(0xefefeb); m.roughness=.8; m.metalness=0; }
+    else if(m.name==='doors inside'){ m.color.set(0xc9ced2); m.roughness=.7; }
+    else if(m.name==='doors edge'){ m.color.set(0xd3d3d3); } });
+}
+const HINGE_Y = 106.5, HINGE_Z = 19.5;
+function addDoor(root, side){
+  styleDoor(root);
+  const pivot = new THREE.Group(); pivot.position.set(0, side*HINGE_Y, HINGE_Z);
+  root.position.set(0, -side*HINGE_Y, -HINGE_Z); pivot.add(root); shuttleRoot.add(pivot);
+  doors.push({pivot, side});
+}
+/* rezervna (procedurna) vrata, ako NASA delovi vrata nisu dostupni – jednostavan obris preseka */
+function addFallbackDoors(){
+  const PA=[[106,20.2],[105.4,40],[104,54.3],[99,62.1],[84,76],[69,84.8],[52,92],[34,97],[16,100.3],[0,101.0]];
+  const pts = new THREE.CatmullRomCurve3(PA.map(p=>new THREE.Vector3(p[0],p[1],0)),false,'centripetal').getSpacedPoints(20);
+  const XA=-311, XF=423;
+  for(const side of [1,-1]){
+    const pos=[],idx=[]; const n=pts.length;
+    for(const x of [XA,XF]) for(const p of pts) pos.push(x, side*p.x-side*HINGE_Y, p.y-HINGE_Z);
+    for(let k=0;k<n-1;k++){ idx.push(k,k+1,n+k, k+1,n+k+1,n+k); }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+    const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xefefeb,roughness:.8,side:THREE.DoubleSide}));
+    const pivot=new THREE.Group(); pivot.position.set(0,side*HINGE_Y,HINGE_Z); pivot.add(mesh); shuttleRoot.add(pivot); doors.push({pivot,side});
+  }
+}
+
+/* Canadarm: u izvornom fajlu je prav i uspravan; okreće se tako da leži duž leve ivice ležišta (rame napred, ruka unazad) */
+function placeArm(obj){
+  const m = new THREE.Matrix4().set(0,0,1,150,  0,1,0,194.5,  -1,0,0,558,  0,0,0,1);
+  obj.matrixAutoUpdate = false; obj.matrix.copy(m);
+}
+/* astronaut: uspravan u ležištu (izvorno Y-up), okrenut ka nosu */
+function placeEva(obj){ obj.rotation.set(Math.PI/2, 0, Math.PI/2, 'ZXY'); obj.position.set(120, -30, -92); }
+
+async function addPart(key, setup){
+  try{
+    const g = await loadGLB(PART_URL[key]); const o = g.scene; prep(o,false); setup && setup(o);
+    const holder = new THREE.Group(); holder.add(o); holder.visible = comp[key] ?? true; G[key]=holder; shuttleRoot.add(holder);
+    if(fade.S.v < 0.999) setFade(fade.S, fade.S.v);
+    return true;
+  }catch(err){ console.warn('Komponenta nije učitana:', key, err); const c=$('c'+key[0].toUpperCase()+key.slice(1)); if(c){ c.disabled=true; c.checked=false; comp[key]=false; } return false; }
+}
+async function loadInterior(){
+  const jobs = [
+    loadGLB(PART_URL.doorP).then(g=>addDoor(g.scene, +1)),
+    loadGLB(PART_URL.doorS).then(g=>addDoor(g.scene, -1))
+  ];
+  const r = await Promise.allSettled(jobs);
+  if(r.some(x=>x.status==='rejected')){ for(const d of doors) shuttleRoot.remove(d.pivot); doors=[]; console.warn('NASA vrata nisu učitana – koriste se rezervna'); addFallbackDoors(); }
+  applyDoors();
+  await Promise.allSettled([ addPart('arm', placeArm), addPart('ods'), addPart('pay'), addPart('eva', placeEva) ]);
+}
+
+/* =====================================================================
+   LANSIRNE KONFIGURACIJE (učitavaju se tek na zahtev)
+   B: Energija (STL), u istom koordinatnom sistemu kao Buran v3.8 – orbiter iz STL-a poklapa se sa Buranom.
+   S: ET ispod trupa, SRB sa strane (položaj procenjen, NASA ga ne definiše u ovim fajlovima).
+   ===================================================================== */
+async function buildStack(k){
+  if(k==='B'){ const g = await loadGLB(ENERGIA_URL); const o = g.scene; prep(o,false); buranRoot.add(o); return o; }
+  const [et, srb] = await Promise.all([loadGLB(PART_URL.et), loadGLB(PART_URL.srb)]);
+  const grp = new THREE.Group();
+  const E = et.scene; prep(E,false); E.position.set(240, 0, -325); grp.add(E);
+  for(const s of [1,-1]){ const R = s===1 ? srb.scene : srb.scene.clone(true); prep(R,false); R.position.set(190, s*325, -325); grp.add(R); }
+  shuttleRoot.add(grp); return grp;
+}
+function measureStack(k){
+  const st = STK[k], root = k==='B' ? buranRoot : wrapRoot; root.updateMatrixWorld(true);
+  st.own.setFromObject(st.grp); st.full.copy(S[k==='B'?'boxB':'boxS']).union(st.own);
+  setMeas(st.mk, st.own.getSize(new THREE.Vector3()).z);
+}
+async function setStack(k, on, quiet){
+  const st = STK[k]; if(st.state==='loading' && on) return;
+  st.on = on; $(st.cb).checked = on;
+  if(on && st.state==='none' && S.ready){
+    st.state='loading'; refreshSmall();
+    try{ st.grp = await buildStack(k); st.state='ready'; if(fade[k].v < 0.999) setFade(fade[k], fade[k].v); measureStack(k); }
+    catch(err){ console.warn('Lansirni sklop nije učitan:', k, err); st.state='none'; st.on=false; $(st.cb).checked=false; }
+    refreshSmall();
+  }
+  if(st.grp) st.grp.visible = st.on;
+  if(!st.on) setMeas(st.mk, null); else if(st.state==='ready') measureStack(k);
+  if(!quiet && S.ready){ if(st.on) setFrame('full'); else if(!STK.B.on && !STK.S.on) setFrame('orb'); tween=null; flyTo(); }
+}
+
+/* =====================================================================
+   UČITAVANJE
+   ===================================================================== */
 const pctEl=$('pct'), barEl=$('bar'), msg=$('msg'), errEl=$('err');
 function setPct(p){p=Math.max(0,Math.min(100,Math.round(p))); pctEl.textContent=p+'%'; barEl.style.width=p+'%';}
 const got = {b:0, s:0};
 function progress(){ setPct(Math.min(99,(got.b+got.s)/(EXPECT.b+EXPECT.s)*100)); }
 function fail(err, what){
   console.error(err); msg.textContent=''; errEl.style.display='block';
-  errEl.innerHTML = location.protocol==='file:'
-    ? 'Modeli se ne mogu učitati direktno iz fajla (ograničenje pregledača). Otvorite stranicu preko veb-linka (GitHub Pages / Netlify) ili lokalnog servera.'
-    : 'Greška pri učitavanju: '+what+'. Proverite da su oba GLB fajla (Buran_v38_hq.glb i Space_Shuttle_D.glb) u istom folderu kao ova stranica, pa osvežite.';
+  errEl.textContent = location.protocol==='file:' ? t('errFile') : (t('errLoad') + (what||'') + t('errHint'));
 }
-const draco = new DRACOLoader(); draco.setDecoderPath(DRACO_PATH);
-const mk = ()=>{ const l=new GLTFLoader(); l.setDRACOLoader(draco); return l; };
-const loadGLB = (url,key)=>new Promise((res,rej)=>mk().load(url, res, ev=>{ got[key]=ev.loaded; progress(); }, e=>rej({e,url})));
-const maxAniso = renderer.capabilities.getMaxAnisotropy();
-const prep = (root, front)=>root.traverse(o=>{ if(o.isMesh){ const m=o.material; if(front) m.side=THREE.FrontSide;
-  ['map','emissiveMap','metalnessMap','roughnessMap'].forEach(k=>{ if(m[k]) m[k].anisotropy=maxAniso; }); }});
-
 window.__ready = false;
-Promise.all([loadGLB(BURAN_URL,'b'), loadGLB(SHUTTLE_URL,'s')]).then(([gb, gs])=>{
-  setPct(100); msg.textContent='Priprema prikaza…';
-  const buran = gb.scene; prep(buran, true);
-  // Shuttle: omotač menja ose (x nos, y raspon, z gore) -> (z nos, x raspon, y gore) i inči -> metri
-  const shuttle = gs.scene; prep(shuttle, false);
-  doors = addDoors(shuttle);
-  const wrap = new THREE.Group(); wrap.matrixAutoUpdate = false;
-  wrap.matrix.set( 0,IN,0,0,
-                   0,0,IN,0,
-                   IN,0,0,0,
-                   0,0,0,1);
-  wrap.add(shuttle);
-  scene.add(buran, wrap); fade.B.root = buran; fade.S.root = wrap;
+Promise.all([loadGLB(BURAN_URL, ev=>{got.b=ev.loaded; progress();}), loadGLB(SHUTTLE_URL, ev=>{got.s=ev.loaded; progress();})]).then(([gb, gs])=>{
+  setPct(100); msg.textContent=t('preparing');
+  const buran = gb.scene; prep(buran, true); buranRoot = buran;
+  const shuttle = gs.scene; prep(shuttle, false); shuttleRoot = shuttle;
+  const wrap = new THREE.Group(); wrap.matrixAutoUpdate = false; wrapRoot = wrap;
+  wrap.matrix.set(0,IN,0,0,  0,0,IN,0,  IN,0,0,0,  0,0,0,1);   // (x nos, y raspon, z gore) -> (z nos, x raspon, y gore), inči -> metri
+  wrap.add(shuttle); scene.add(buran, wrap); fade.B.root = buran; fade.S.root = wrap;
   buran.updateMatrixWorld(true); wrap.updateMatrixWorld(true);
 
-  // mere (bez vrata, ona ne menjaju gabarite)
   const bB = new THREE.Box3().setFromObject(buran), bS = new THREE.Box3().setFromObject(wrap);
   const sizeB = bB.getSize(new THREE.Vector3()), sizeS = bS.getSize(new THREE.Vector3());
-  // poravnanje: zajednička donja ivica (y), centri po dužini (z), raspored po rasponu (x)
   const total = sizeB.x + GAP + sizeS.x;
   const cBx = -total/2 + sizeB.x/2, cSx = total/2 - sizeS.x/2;
   const offB = new THREE.Vector3(cBx - (bB.min.x+bB.max.x)/2, -bB.min.y, -(bB.min.z+bB.max.z)/2);
@@ -432,50 +736,57 @@ Promise.all([loadGLB(BURAN_URL,'b'), loadGLB(SHUTTLE_URL,'s')]).then(([gb, gs])=
   S.boxB.setFromObject(buran); S.boxS.setFromObject(wrap);
   S.boxB.getCenter(S.cB); S.boxS.getCenter(S.cS); S.mid.copy(S.cB).add(S.cS).multiplyScalar(.5);
   S.L = Math.max(sizeB.z, sizeS.z);
-  const f = (v,u)=>v.toFixed(1).replace('.',',')+' m';
-  $('mLB').textContent=f(sizeB.z); $('mLS').textContent=f(sizeS.z);
-  $('mWB').textContent=f(sizeB.x); $('mWS').textContent=f(sizeS.x);
-  $('mHB').textContent=f(sizeB.y); $('mHS').textContent=f(sizeS.y);
-  S.ready = true; window.__S = S; window.__scene = scene; window.__camera = camera; window.__controls = controls;
-  window.__setDoors = v=>{ doorTarget = v; doorOpen = v; applyDoors(); };
-  flyTo(true);
-  renderer.compile(scene,camera);
+  setMeas('mLB',sizeB.z); setMeas('mLS',sizeS.z); setMeas('mWB',sizeB.x); setMeas('mWS',sizeS.x); setMeas('mHB',sizeB.y); setMeas('mHS',sizeS.y);
+  S.ready = true;
+  Object.assign(window,{__pose:pose,__fitDist:fitDist,__S:S,__STK:STK,__CR:CR,__camera:camera,__controls:controls,__comp:comp,__G:G,
+    __setDoors:v=>{setDoors(!!v);doorOpen=v?1:0;applyDoors();},__setStack:setStack,__setLang:l=>applyLang(l,false),__setFrame:setFrame,
+    __ext:(k)=>{ _fc.copy(camera); _fc.updateMatrixWorld(true); return ndcExtent(camera, labelBox(k)); }});
+  layout(); flyTo(true); renderer.compile(scene,camera);
   requestAnimationFrame(()=>{ $('load').classList.add('done'); window.__ready = true; setTimeout(showHint,700); });
+  loadInterior().then(()=>{ window.__interior = true; });     // komponente se učitavaju u pozadini
+  const q = new URLSearchParams(location.search).get('stack');   // ?stack=both|buran|shuttle (za deljenje linka)
+  if(q){ if(q==='both'||q==='buran') setStack('B',true); if(q==='both'||q==='shuttle') setStack('S',true); }
 }).catch(({e,url})=>fail(e, url||''));
 
-/* ---- oznake iznad repova ---- */
-const _v = new THREE.Vector3();
-function placeTag(el, box, cx){
-  _v.set(cx, box.max.y + 1.2, (box.min.z+box.max.z)/2 - S.L*0.18).project(camera);
-  const w = window.innerWidth, h = window.innerHeight, off = camera.view ? camera.view.offsetY : 0;
-  const behind = _v.z > 1;
-  el.style.visibility = behind ? 'hidden' : 'visible';
-  el.style.left = ((_v.x+1)/2*w) + 'px';
-  el.style.top  = ((1-_v.y)/2*h - off) + 'px';
+/* ---- oznake: sidre se uzimaju sa vrha projektovanog okvira vozila (sa lansirnim sklopom, ako je uključen); sklanjaju se kad nema mesta ---- */
+const _tv = new THREE.Vector3();
+function tagRect(el, box, vis){
+  if(!vis){ el.style.opacity = 0; return null; }
+  camera.updateMatrixWorld(true);
+  const e = ndcExtent(camera, box);
+  const w = el.offsetWidth, h = el.offsetHeight;
+  const sx = CR.x + (e.x0 + e.x1)/2 * 0.5 * CR.w + CR.w/2;
+  const sy = CR.y + (1 - e.y1)/2 * CR.h - 8;                 // gornja ivica okvira vozila, 8 px iznad
+  const r = {l:sx-w/2, r:sx+w/2, t:sy-h, b:sy};
+  const inside = e.ok && r.t >= CR.y + 2 && r.l >= CR.x + 4 && r.r <= CR.x + CR.w - 4 && e.y1 < 1.0;
+  if(!inside){ el.style.opacity = 0; return null; }
+  el.style.left = sx+'px'; el.style.top = sy+'px'; el.style.opacity = 1; return r;
 }
-
-/* ---- petlja ---- */
+const hit = (a,b)=>a&&b&&!(a.r<b.l-6||a.l>b.r+6||a.b<b.t-4||a.t>b.b+4);
 let tPrev = performance.now();
 function loop(now){
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - tPrev)/1000); tPrev = now;
   if(tween){
     const k = Math.min(1,(now-tween.t0)/tween.dur), e = ease(k);
-    camera.position.lerpVectors(tween.p0, tween.p1, e);
-    controls.target.lerpVectors(tween.t0v, tween.t1, e);
+    camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0v, tween.t1, e);
     if(k>=1) tween=null;
   }
   if(doors.length && Math.abs(doorOpen-doorTarget)>1e-4){
-    doorOpen += Math.sign(doorTarget-doorOpen) * Math.min(Math.abs(doorTarget-doorOpen), dt/2.2);
-    applyDoors();
+    doorOpen += Math.sign(doorTarget-doorOpen) * Math.min(Math.abs(doorTarget-doorOpen), dt/2.2); applyDoors();
   }
   for(const k of ['B','S']){ const f=fade[k]; if(f.root && Math.abs(f.v-f.to)>1e-3){ f.v += Math.sign(f.to-f.v)*Math.min(Math.abs(f.to-f.v), dt/0.5); setFade(f, f.v); } }
   controls.update();
-  if(S.ready){ syncAz(); if(tagsOn){ placeTag(tagB, S.boxB, S.cB.x); placeTag(tagS, S.boxS, S.cS.x); const eh = Math.abs(camera.position.y - controls.target.y) / camera.position.distanceTo(controls.target) > 0.82; tagB.style.opacity = (focus==='shuttle' || eh) ? 0 : 1; tagS.style.opacity = (focus==='buran' || eh) ? 0 : 1; } }
+  if(S.ready){
+    syncAz();
+    const rb = tagRect(tagB, labelBox('B'), tagsOn && focus!=='shuttle');
+    let rs = tagRect(tagS, labelBox('S'), tagsOn && focus!=='buran');
+    if(hit(rb, rs)){ tagS.style.opacity = 0; rs = null; }
+  }
   renderer.render(scene,camera);
 }
 requestAnimationFrame(loop);
 </script>
-<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;margin:0;background:#fff">Za 3D prikaz je potreban JavaScript.</p></noscript>
+<noscript><p style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;margin:0;background:#fff">JavaScript is required.</p></noscript>
 </body>
 </html>
